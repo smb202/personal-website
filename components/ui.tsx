@@ -90,6 +90,9 @@ export function SiteFooter() {
         ))}
       </ul>
       <p>© {new Date().getFullYear()} {site.name} · Giessen, Germany</p>
+      <p className="mt-2 text-xs italic tracking-wide text-zinc-600">
+        Vibecoded with curiosity &amp; Claude
+      </p>
       <p className="mt-1 font-mono text-xs text-zinc-600">LAST UPDATED · JUN 2026</p>
     </footer>
   );
