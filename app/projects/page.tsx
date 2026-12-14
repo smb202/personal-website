@@ -15,7 +15,7 @@ export default function ProjectsPage() {
         Work at the intersection of banking operations and data — each project below links to a
         full case study: the problem, the approach, and what changed.
       </p>
-      <div className="mt-10 grid gap-6 sm:grid-cols-3">
+      <div className="mt-10 grid gap-6 sm:grid-cols-2">
         {projects.map((p, i) => (
           <ProjectCard key={p.slug} p={p} index={i} />
         ))}

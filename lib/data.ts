@@ -27,6 +27,7 @@ export const tickerStats = [
   { label: "SQL", value: "POSTGRES / MYSQL", delta: "●" },
   { label: "PYTHON", value: "PANDAS / NUMPY", delta: "▲" },
   { label: "BI", value: "POWER BI / DAX", delta: "●" },
+  { label: "AUTOMATION", value: "POWER AUTOMATE / AI AGENTS", delta: "▲" },
   { label: "ECONOMETRICS", value: "VAR / OLS / STATA", delta: "▲" },
   { label: "LANGUAGES", value: "EN · RU · UZ · DE", delta: "●" },
   { label: "BASE", value: "GIESSEN, DE", delta: "●" },
@@ -45,6 +46,24 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "process-automation-power-automate-ai-agents",
+    period: "Ongoing",
+    title: "Process Automation with Power Automate & AI Agents",
+    sector: "Operations / Process Automation",
+    summary:
+      "Built and deployed Power Automate workflows and AI-powered agents to streamline repetitive operational processes and accelerate reporting.",
+    tags: ["Power Automate", "Power Platform", "AI Agents", "Copilot", "Claude", "Gemini", "SharePoint", "Excel"],
+    problem:
+      "Repetitive operational processes — document routing, approvals and cross-department data consolidation — relied on manual handling, slowing turnaround and tying up time in low-value work.",
+    approach: [
+      "Built and deployed workflow automations in Microsoft Power Automate to take over repetitive operational steps.",
+      "Designed automated flows for document routing, approval workflows and data consolidation across departments, using SharePoint and Excel as the data layer.",
+      "Integrated AI agents (Copilot, Claude, Gemini) into reporting and data processing pipelines.",
+    ],
+    outcome:
+      "Reduced manual handling and improved turnaround time on routine processes, while AI-assisted pipelines accelerated insight generation and cut manual effort in reporting.",
+  },
   {
     slug: "document-management-digitalization",
     period: "May 2024 – Sep 2024",
@@ -105,6 +124,15 @@ export const projects: Project[] = [
 ];
 
 export const skills = [
+  {
+    group: "Automation & AI",
+    items: [
+      "Process Automation (Power Automate, Power Platform)",
+      "AI Agents & LLM Integration (Copilot, Claude, Gemini)",
+      "Workflow & Approval Design",
+      "SharePoint",
+    ],
+  },
   {
     group: "Data & Analytics",
     items: [
@@ -177,6 +205,19 @@ export const education = [
 ];
 
 export const experience = [
+  {
+    period: "Oct 2026 – Apr 2027",
+    role: "Intern — Supervisory Engagement Unit",
+    org: "Clearstream Luxembourg (Deutsche Börse Group) · Luxembourg",
+    points: [
+      "Supported the consolidation of internal stakeholder input for communications with supervisory authorities including CSSF, ESMA and the Central Bank of Luxembourg.",
+      "Coordinated the reception of internal information, organised workshops and conducted quality assessments on submissions to regulators.",
+      "Ensured timely submission of reports, surveys and regulatory materials in accordance with defined deadlines.",
+      "Updated and maintained internal tracking and information management systems following established procedures.",
+      "Monitored uniformity and consistency of external communications and regulatory commitments.",
+      "Prepared analytical materials, presentations and meeting minutes for engagements with internal and external partners.",
+    ],
+  },
   {
     period: "May 2024 – Sep 2024",
     role: "Banking Operations & Compliance",

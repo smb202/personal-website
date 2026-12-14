@@ -95,7 +95,7 @@ export default function Home() {
             title="Featured Projects"
             action={{ href: "/projects", label: "View all projects" }}
           />
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
             {projects.map((p, i) => (
               <ProjectCard key={p.slug} p={p} index={i} />
             ))}
@@ -105,7 +105,7 @@ export default function Home() {
         {/* ───────────── skills ───────────── */}
         <section id="skills" className="py-16 sm:py-20">
           <SectionHeading eyebrow="Toolkit" title="Skills & Core Competencies" />
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {skills.map((g, i) => (
               <Reveal key={g.group} delay={i * 0.08}>
                 <div className="h-full rounded-2xl border border-white/5 bg-white/[0.03] p-6 transition-colors hover:border-white/15 hover:bg-white/[0.05]">
