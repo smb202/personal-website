@@ -1,1 +1,0 @@
-PLACEHOLDER — replace with your real photo from the old repo (public/images/avatar-podium.jpg) and add public/cv.pdf

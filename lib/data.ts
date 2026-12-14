@@ -207,7 +207,7 @@ export const education = [
 export const experience = [
   {
     period: "Oct 2026 – Apr 2027",
-    role: "Intern — Supervisory Engagement Unit",
+    role: "Intern — Regulatory Correspondence and Compliance",
     org: "Clearstream Luxembourg (Deutsche Börse Group) · Luxembourg",
     points: [
       "Supported the consolidation of internal stakeholder input for communications with supervisory authorities including CSSF, ESMA and the Central Bank of Luxembourg.",
