@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ProjectArt } from "@/components/project-art";
 import { ProjectFlow } from "@/components/ProjectFlow";
 import { projects } from "@/lib/data";
 
@@ -23,21 +24,29 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const index = projects.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
   const p = projects[index];
+  const hasWideArt = p.slug === "aml-transaction-monitoring-lakehouse";
   const next = projects[(index + 1) % projects.length];
 
   return (
     <article className="pt-10 md:pt-14">
       <Link href="/projects" className="text-link">All projects</Link>
-      <h1 className="mt-8 max-w-4xl text-4xl leading-tight font-semibold sm:text-5xl">{p.title}</h1>
-      <p className="mt-4 text-muted">{p.sector}, {p.period}</p>
-      <p className="mt-5 max-w-3xl text-lg sm:text-xl">{p.summary}</p>
-
-      <ProjectFlow flows={p.flows} className="mt-10" />
+      <div className={hasWideArt ? "" : "grid items-center gap-x-12 gap-y-8 md:grid-cols-2"}>
+        <div>
+          <h1 className="mt-8 max-w-4xl text-4xl leading-tight font-semibold sm:text-5xl">{p.title}</h1>
+          <p className="mt-4 text-muted">{p.sector}, {p.period}</p>
+          <p className="mt-5 max-w-3xl text-lg sm:text-xl">{p.summary}</p>
+        </div>
+        <div className={hasWideArt ? "mt-10" : "md:mt-8"}><ProjectArt slug={p.slug} /></div>
+      </div>
 
       <div className="mt-14 space-y-12">
         <section className="grid gap-x-8 gap-y-3 md:grid-cols-[11rem_1fr]">
           <h2 className="text-2xl font-semibold">Problem</h2>
           <p className="max-w-2xl">{p.problem}</p>
+        </section>
+        <section className="grid gap-x-8 gap-y-3 md:grid-cols-[11rem_minmax(0,1fr)]">
+          <h2 className="text-2xl font-semibold">How it works</h2>
+          <ProjectFlow flows={p.flows} />
         </section>
         <section className="grid gap-x-8 gap-y-3 md:grid-cols-[11rem_1fr]">
           <h2 className="text-2xl font-semibold">What I did</h2>

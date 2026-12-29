@@ -293,3 +293,31 @@ HAVING   COUNT(*) >= 3;`,
     ],
   },
 ];
+
+/** How the projects page groups them. Every slug appears once. */
+export const projectGroups = [
+  {
+    title: "Compliance and controls",
+    slugs: ["aml-transaction-monitoring-lakehouse", "kyc-compliance-process-optimization"],
+  },
+  {
+    title: "Automation",
+    slugs: ["document-management-digitalization", "process-automation-power-automate-ai-agents"],
+  },
+  {
+    title: "Trade finance and funding",
+    slugs: ["trade-finance-reporting-client-analysis", "international-investment-funding-management"],
+  },
+  {
+    title: "Banking systems",
+    slugs: ["banking-software-monitoring-qa", "branch-operations-process-optimization"],
+  },
+].map(({ title, slugs }) => ({
+  title,
+  id: title.toLowerCase().replaceAll(" ", "-"),
+  projects: slugs.map((slug) => {
+    const project = projects.find((p) => p.slug === slug);
+    if (!project) throw new Error(`Unknown project in projectGroups: ${slug}`);
+    return project;
+  }),
+}));

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { EducationList } from "@/components/EducationList";
 import { InflationChart } from "@/components/InflationChart";
-import { ProjectFlow } from "@/components/ProjectFlow";
+import { ProjectArt } from "@/components/project-art";
 import { experience, projects, site } from "@/lib/data";
 
 export default function Home() {
@@ -48,13 +48,14 @@ export default function Home() {
           </h3>
           <p className="mt-2 text-muted">{lead.sector}, {lead.period}</p>
           <p className="mt-3 max-w-3xl">{lead.summary}</p>
-          <ProjectFlow flows={lead.flows} className="mt-6" />
+          <div className="mt-6"><ProjectArt slug={lead.slug} /></div>
           <Link href={`/projects/${lead.slug}`} className="text-link mt-5 inline-block font-medium">Read the AML case study</Link>
         </article>
 
         <div className="mt-14 grid gap-x-12 gap-y-10 border-t border-line pt-10 md:grid-cols-2">
           {others.map((p) => (
             <article key={p.slug}>
+              <ProjectArt slug={p.slug} className="mb-6" />
               <h3 className="text-2xl font-semibold">
                 <Link href={`/projects/${p.slug}`} className="hover:text-navy hover:underline hover:underline-offset-4">{p.title}</Link>
               </h3>

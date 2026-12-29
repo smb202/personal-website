@@ -8,6 +8,8 @@
   --color-muted: #4a5561;
   --color-navy: #1b3a5c;
   --color-navy-dark: #102740;
+  /* the highlighted item in project drawings */
+  --color-flag: #c9701f;
   /* chart series: checked for colour-blind separation and 3:1 contrast on paper */
   --color-series-inflation: #b8570f;
   --color-series-rate: #1f5c99;
