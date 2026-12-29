@@ -1,211 +1,93 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Download } from "lucide-react";
-import HeroSurface from "@/components/HeroSurfaceLoader";
-import {
-  Reveal,
-  SectionHeading,
-  RotatingSubtitle,
-  StatTicker,
-  ProjectCard,
-} from "@/components/ui";
-import { site, projects, skills, certifications, languages, education } from "@/lib/data";
-
+import { EducationList } from "@/components/EducationList";
+import { InflationChart } from "@/components/InflationChart";
+import { ProjectFlow } from "@/components/ProjectFlow";
+import { experience, projects, site } from "@/lib/data";
 
 export default function Home() {
+  const [lead, ...others] = projects.filter((p) => p.featured);
+
   return (
     <>
-      {/* ───────────── hero: 3D econometric surface ───────────── */}
-      <section id="about" className="relative overflow-hidden">
-        <div className="chart-grid absolute inset-0 -z-10" aria-hidden />
-        <HeroSurface />
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 py-24 sm:grid-cols-[1fr_auto] sm:py-32">
-          <div>
-            <Reveal>
-              <p className="mb-3 font-mono text-sm text-cyan-400">
-                <span className="mr-2 text-zinc-600">$</span>Hi, I&apos;m
-              </p>
-              <h1 className="text-4xl font-bold tracking-tight text-zinc-50 sm:text-6xl">
-                {site.name}
-              </h1>
-              <RotatingSubtitle className="mt-3 text-lg font-medium text-indigo-300" />
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="mt-6 max-w-2xl leading-relaxed text-zinc-400">{site.intro}</p>
-            </Reveal>
-            <Reveal delay={0.2}>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  href="/projects"
-                  className="rounded-full bg-indigo-500 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-indigo-400 hover:shadow-lg hover:shadow-indigo-500/30"
-                >
-                  View projects
-                </Link>
-                <a
-                  href="/cv.pdf"
-                  download
-                  className="flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-zinc-200 ring-1 ring-inset ring-white/15 transition-all hover:-translate-y-0.5 hover:bg-white/5"
-                >
-                  <Download size={15} aria-hidden />
-                  Download CV
-                </a>
-                <Link
-                  href="/#contact"
-                  className="rounded-full px-5 py-2.5 text-sm font-semibold text-zinc-200 ring-1 ring-inset ring-white/15 transition-all hover:-translate-y-0.5 hover:bg-white/5"
-                >
-                  Contact me
-                </Link>
-              </div>
-              <p className="mt-6 font-mono text-xs uppercase tracking-wider text-zinc-500">
-                {site.location} · {site.languages}
-              </p>
-            </Reveal>
+      <section className="grid items-end gap-10 pt-12 pb-16 md:grid-cols-[1fr_17rem] md:gap-16 md:pt-20 lg:grid-cols-[1fr_20rem]">
+        <div>
+          <h1 className="text-[2.6rem] leading-[1.08] font-semibold tracking-[-0.015em] sm:text-6xl lg:text-7xl">{site.headline}</h1>
+          <p className="mt-7 max-w-2xl text-lg text-muted sm:text-xl">{site.intro}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Link href="/projects" className="bg-navy px-6 py-3 font-medium text-white transition-colors hover:bg-navy-dark active:bg-ink">
+              See the projects
+            </Link>
+            <a href="/cv.pdf" download className="text-link inline-flex min-h-11 items-center font-medium">Download CV</a>
           </div>
-          <Reveal delay={0.15} className="flex justify-center sm:justify-end">
-            <div className="relative h-48 w-48 sm:h-60 sm:w-60">
-              <div className="absolute -inset-3 rounded-full bg-gradient-to-br from-indigo-500/40 to-cyan-400/30 blur-xl" aria-hidden />
-              <svg className="absolute -inset-5 h-[calc(100%+2.5rem)] w-[calc(100%+2.5rem)] animate-[spin_40s_linear_infinite] opacity-40" aria-hidden>
-                <circle cx="50%" cy="50%" r="47%" fill="none" stroke="url(#ring)" strokeWidth="1.5" strokeDasharray="2 8" />
-                <defs>
-                  <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#818cf8" />
-                    <stop offset="100%" stopColor="#22d3ee" />
-                  </linearGradient>
-                </defs>
-              </svg>
-              <Image
-                src="/images/avatar-podium.jpg"
-                alt={`Portrait of ${site.name}`}
-                width={512}
-                height={512}
-                priority
-                className="relative aspect-square h-full w-full rounded-full object-cover object-center ring-1 ring-white/10"
-              />
-            </div>
-          </Reveal>
         </div>
-        <StatTicker />
+        <Image
+          src="/images/avatar-podium.jpg"
+          alt={`Portrait of ${site.name}`}
+          width={512}
+          height={512}
+          priority
+          sizes="(min-width: 1024px) 20rem, (min-width: 768px) 17rem, 12rem"
+          className="aspect-square w-48 object-cover md:w-full"
+        />
       </section>
 
-      <div className="mx-auto w-full max-w-6xl px-6">
-        {/* ───────────── projects ───────────── */}
-        <section id="projects" className="py-16 sm:py-20">
-          <SectionHeading
-            eyebrow="Selected Work"
-            title="Featured Projects"
-            action={{ href: "/projects", label: "View all projects" }}
-          />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2">
-            {projects.filter((p) => p.featured).map((p, i) => (
-              <ProjectCard key={p.slug} p={p} index={i} />
-            ))}
-          </div>
-        </section>
+      <section className="border-t border-line py-12 md:py-16">
+        <InflationChart />
+      </section>
 
-        {/* ───────────── skills ───────────── */}
-        <section id="skills" className="py-16 sm:py-20">
-          <SectionHeading eyebrow="Toolkit" title="Skills & Core Competencies" />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {skills.map((g, i) => (
-              <Reveal key={g.group} delay={i * 0.08}>
-                <div className="h-full rounded-2xl border border-white/5 bg-white/[0.03] p-6 transition-colors hover:border-white/15 hover:bg-white/[0.05]">
-                  <h3 className="font-semibold text-zinc-100">{g.group}</h3>
-                  <ul className="mt-4 space-y-2.5 text-sm text-zinc-400">
-                    {g.items.map((s) => (
-                      <li key={s} className="flex items-center gap-2.5">
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-r from-indigo-400 to-cyan-400" aria-hidden />
-                        {s}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            <Reveal>
-              <div className="h-full rounded-2xl border border-white/5 bg-white/[0.03] p-6 transition-colors hover:border-white/15 hover:bg-white/[0.05]">
-                <h3 className="font-semibold text-zinc-100">Certifications</h3>
-                <ul className="mt-4 space-y-2 text-sm text-zinc-400">
-                  {certifications.map((c) => (
-                    <li key={c} className="flex items-start gap-2.5">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" aria-hidden />
-                      {c}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <div className="h-full rounded-2xl border border-white/5 bg-white/[0.03] p-6 transition-colors hover:border-white/15 hover:bg-white/[0.05]">
-                <h3 className="font-semibold text-zinc-100">Languages</h3>
-                <ul className="mt-4 space-y-2 text-sm text-zinc-400">
-                  {languages.map((l) => (
-                    <li key={l} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-400" aria-hidden />
-                      {l}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          </div>
-        </section>
+      <section aria-labelledby="projects" className="pt-10 md:pt-16">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 id="projects" className="text-3xl font-semibold sm:text-4xl">Selected projects</h2>
+          <Link href="/projects" className="text-link">All {projects.length} projects</Link>
+        </div>
 
-        {/* ───────────── education ───────────── */}
-        <section id="education" className="py-16 sm:py-20">
-          <SectionHeading eyebrow="Background" title="Education" />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2">
-            {education.map((e, i) => (
-              <Reveal key={e.school} delay={i * 0.08}>
-                <div className="h-full rounded-2xl border border-white/5 bg-white/[0.03] p-6 transition-colors hover:border-white/15 hover:bg-white/[0.05]">
-                  <span className="font-mono text-xs text-cyan-400">{e.period}</span>
-                  <h3 className="mt-1 font-semibold text-zinc-100">{e.school}</h3>
-                  <p className="mt-1 text-sm text-indigo-300">{e.degree}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-zinc-400">{e.detail}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
+        <article className="mt-8">
+          <h3 className="text-2xl font-semibold sm:text-3xl">
+            <Link href={`/projects/${lead.slug}`} className="hover:text-navy hover:underline hover:underline-offset-4">{lead.title}</Link>
+          </h3>
+          <p className="mt-2 text-muted">{lead.sector}, {lead.period}</p>
+          <p className="mt-3 max-w-3xl">{lead.summary}</p>
+          <ProjectFlow flows={lead.flows} className="mt-6" />
+          <Link href={`/projects/${lead.slug}`} className="text-link mt-5 inline-block font-medium">Read the AML case study</Link>
+        </article>
 
-        {/* ───────────── contact ───────────── */}
-        <section id="contact" className="py-20 sm:py-28">
-          <Reveal>
-            <div className="rounded-3xl border border-white/5 bg-gradient-to-br from-indigo-500/10 to-cyan-400/5 p-10 text-center sm:p-16">
-              <h2 className="text-3xl font-bold tracking-tight text-zinc-50">Let&apos;s connect</h2>
-              <p className="mx-auto mt-3 max-w-xl text-zinc-400">
-                I help financial institutions turn raw data into strategic decisions. Let&apos;s talk
-                about what that looks like at your organization.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <a
-                  href={`mailto:${site.email}`}
-                  className="rounded-full bg-indigo-500 px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-indigo-400 hover:shadow-lg hover:shadow-indigo-500/30"
-                >
-                  {site.email}
-                </a>
-                <a
-                  href={site.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full px-6 py-3 text-sm font-semibold text-zinc-200 ring-1 ring-inset ring-white/15 transition-all hover:-translate-y-0.5 hover:bg-white/5"
-                >
-                  LinkedIn ↗
-                </a>
-                <a
-                  href={site.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full px-6 py-3 text-sm font-semibold text-zinc-200 ring-1 ring-inset ring-white/15 transition-all hover:-translate-y-0.5 hover:bg-white/5"
-                >
-                  GitHub ↗
-                </a>
-              </div>
-            </div>
-          </Reveal>
-        </section>
-      </div>
+        <div className="mt-14 grid gap-x-12 gap-y-10 border-t border-line pt-10 md:grid-cols-2">
+          {others.map((p) => (
+            <article key={p.slug}>
+              <h3 className="text-2xl font-semibold">
+                <Link href={`/projects/${p.slug}`} className="hover:text-navy hover:underline hover:underline-offset-4">{p.title}</Link>
+              </h3>
+              <p className="mt-2 text-muted">{p.sector}, {p.period}</p>
+              <p className="mt-3">{p.summary}</p>
+              <p className="mt-3 text-sm text-muted">{p.tags.join(", ")}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="experience" className="pt-20 md:pt-28">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 id="experience" className="text-3xl font-semibold sm:text-4xl">Experience</h2>
+          <Link href="/experience" className="text-link">Full experience and skills</Link>
+        </div>
+        <ol className="mt-8 border-t border-line">
+          {experience.map((e) => (
+            <li key={e.id} className="border-b border-line">
+              <Link href={`/experience#${e.id}`} className="group grid gap-x-8 py-4 md:grid-cols-[11rem_1fr_1fr] md:items-baseline">
+                <span className="text-muted tabular-nums">{e.period}</span>
+                <span className="font-medium group-hover:text-navy group-hover:underline group-hover:underline-offset-4">{e.role}</span>
+                <span className="text-muted">{e.org}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="education" className="pt-20 md:pt-28">
+        <h2 id="education" className="mb-8 text-3xl font-semibold sm:text-4xl">Education</h2>
+        <EducationList />
+      </section>
     </>
   );
 }

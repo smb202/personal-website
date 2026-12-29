@@ -1,58 +1,69 @@
 import type { Metadata } from "next";
-import { Reveal, SectionHeading } from "@/components/ui";
-import { experience, education } from "@/lib/data";
+import Link from "next/link";
+import { EducationList } from "@/components/EducationList";
+import { certifications, experience, languages, skills } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Experience — Murodjon Berdimurodov",
-  description: "Professional experience of Murodjon Berdimurodov across regulatory compliance, financial data analytics, applied economics research, and banking — trade finance, compliance, and transaction operations.",
+  title: "Experience",
+  description:
+    "Regulatory compliance at Clearstream, data and reporting at FZD Global, research at JLU Giessen, and banking at Xalq Banki and Asakabank.",
 };
 
 export default function ExperiencePage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-6 py-16 sm:py-24">
-      <SectionHeading eyebrow="Track Record" title="Experience" />
-      <ol className="relative mt-12 space-y-10 border-l border-white/10 pl-8">
-        {experience.map((e, i) => (
-          <Reveal key={e.period} delay={i * 0.08}>
-            <li className="relative">
-              <span
-                className="absolute -left-[37px] top-1.5 h-2.5 w-2.5 rounded-full bg-gradient-to-br from-indigo-400 to-cyan-400 ring-4 ring-[#0a0e17]"
-                aria-hidden
-              />
-              <p className="font-mono text-xs text-cyan-400">{e.period}</p>
-              <h2 className="mt-1 text-lg font-semibold text-zinc-100">{e.role}</h2>
-              <p className="text-sm text-indigo-300">{e.org}</p>
-              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-zinc-400">
-                {e.points.map((pt) => (
-                  <li key={pt} className="flex gap-2.5">
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-zinc-600" aria-hidden />
-                    {pt}
-                  </li>
+    <div className="pt-12 md:pt-20">
+      <h1 className="text-4xl font-semibold sm:text-5xl">Experience</h1>
+      <ol className="mt-12 border-t border-line">
+        {experience.map((e) => (
+          <li key={e.id} id={e.id} className="grid gap-x-8 gap-y-2 border-b border-line py-9 md:grid-cols-[11rem_1fr]">
+            <p className="text-muted tabular-nums">{e.period}</p>
+            <div className="max-w-3xl">
+              <h2 className="text-2xl leading-snug font-semibold">{e.role}</h2>
+              <p className="mt-1 text-muted">{e.org}</p>
+              <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-navy">
+                {e.points.map((point) => (
+                  <li key={point}>{point}</li>
                 ))}
               </ul>
-            </li>
-          </Reveal>
+            </div>
+          </li>
         ))}
       </ol>
 
-      <div className="mt-20">
-        <SectionHeading eyebrow="Background" title="Education" />
-        <ol className="relative mt-12 space-y-10 border-l border-white/10 pl-8">
-          {education.map((e, i) => (
-            <Reveal key={e.school} delay={i * 0.08}>
-              <li className="relative">
-                <span
-                  className="absolute -left-[37px] top-1.5 h-2.5 w-2.5 rounded-full bg-indigo-400 ring-4 ring-[#0a0e17]"
-                  aria-hidden
-                />
-                <p className="font-mono text-xs text-cyan-400">{e.period}</p>
-                <h2 className="mt-1 text-lg font-semibold text-zinc-100">{e.school}</h2>
-                <p className="text-sm text-indigo-300">{e.degree}</p>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{e.detail}</p>
-              </li>
-            </Reveal>
+      <section aria-labelledby="skills" className="pt-20">
+        <h2 id="skills" className="text-3xl font-semibold sm:text-4xl">Skills, and where I used them</h2>
+        <ul className="mt-8 grid gap-x-12 border-t border-line md:grid-cols-2">
+          {skills.map((s) => (
+            <li key={s.name} className="border-b border-line py-4">
+              <p className="font-medium">{s.name}</p>
+              <Link href={s.href} className="text-link">{s.proof}</Link>
+            </li>
           ))}
-        </ol>
+        </ul>
+      </section>
+
+      <section aria-labelledby="education" className="pt-20">
+        <h2 id="education" className="mb-8 text-3xl font-semibold sm:text-4xl">Education</h2>
+        <EducationList />
+      </section>
+
+      <div className="grid gap-12 pt-20 md:grid-cols-2">
+        <section aria-labelledby="certifications">
+          <h2 id="certifications" className="text-2xl font-semibold">Certifications</h2>
+          <ul className="mt-5 space-y-3">
+            {certifications.map((c) => (
+              <li key={c.name}>{c.name}<span className="block text-muted">{c.issuer}</span></li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="languages">
+          <h2 id="languages" className="text-2xl font-semibold">Languages</h2>
+          <dl className="mt-5 space-y-3">
+            {languages.map((l) => (
+              <div key={l.name}><dt>{l.name}</dt><dd className="text-muted">{l.level}</dd></div>
+            ))}
+          </dl>
+        </section>
       </div>
     </div>
   );

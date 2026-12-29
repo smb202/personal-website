@@ -1,123 +1,70 @@
+export { projects, type Project, type Flow } from "./projects";
+
 export const site = {
   name: "Murodjon Berdimurodov",
-  shortName: "Murodjon B.",
-  role: "Financial Data Analyst",
+  role: "Financial regulation and data",
   email: "murodjonberdimurodov123@gmail.com",
   linkedin: "https://www.linkedin.com/in/murodjonberdimurodov/",
   github: "https://github.com/smb202",
-  location: "Giessen, Hesse, Germany",
-  languages: "English · Russian · Uzbek · German",
+  location: "Giessen, Germany",
   url: "https://murodjonberdimurodov.xyz",
-  description:
-    "Financial Data Analyst specializing in SQL, Python, Power BI, and econometric modeling — bridging banking domain expertise with data-driven decision-making.",
+  headline: "I work where financial regulation meets data.",
   intro:
-    "Finance professional with 2+ years of banking experience in trade finance, international transactions, and regulatory compliance — now specializing in financial data analytics. I combine an MSc in Economics of Global Risk with hands-on data science work, applying SQL, Python, Power BI, and econometric modeling to solve problems in the financial sector. Bloomberg-certified, with a track record of bridging banking domain expertise and quantitative analysis into data-driven decisions.",
-  subtitles: [
-    "Financial Data Analyst",
-    "MSc Economics of Global Risk",
-    "SQL · Python · Power BI · Econometrics",
-    "Bloomberg-certified",
-  ],
+    "Currently in Regulatory Correspondence and Compliance at Clearstream (Deutsche Börse Group), after trade finance and payments compliance at two banks. MSc candidate in Economics of Global Risk.",
+  description:
+    "Regulatory correspondence and compliance at Clearstream, after trade finance and payments compliance at two banks. SQL, Python, Power BI and econometrics.",
 };
 
-export const tickerStats = [
-  { label: "BANKING EXP", value: "2+ YRS", delta: "▲" },
-  { label: "DEGREE", value: "MSC ECON — GLOBAL RISK", delta: "●" },
-  { label: "BLOOMBERG", value: "BMC CERTIFIED", delta: "▲" },
-  { label: "SQL", value: "POSTGRES / MYSQL", delta: "●" },
-  { label: "PYTHON", value: "PANDAS / NUMPY", delta: "▲" },
-  { label: "BI", value: "POWER BI / DAX", delta: "●" },
-  { label: "AUTOMATION", value: "POWER AUTOMATE / AI AGENTS", delta: "▲" },
-  { label: "ECONOMETRICS", value: "VAR / OLS / STATA", delta: "▲" },
-  { label: "LANGUAGES", value: "EN · RU · UZ · DE", delta: "●" },
-  { label: "BASE", value: "GIESSEN, DE", delta: "●" },
-];
+export type Role = { id: string; period: string; role: string; org: string; points: string[] };
 
-export { projects, type Project, type Flow } from "./projects";
-
-export const skills = [
-  {
-    group: "Automation & AI",
-    items: [
-      "Process Automation (Power Automate, Power Platform)",
-      "AI Agents & LLM Integration (Copilot, Claude, Gemini)",
-      "Workflow & Approval Design",
-      "SharePoint",
-    ],
-  },
-  {
-    group: "Data & Analytics",
-    items: [
-      "SQL (PostgreSQL, MySQL)",
-      "Python (Pandas, NumPy)",
-      "Power BI / DAX",
-      "dbt",
-      "Microsoft Fabric",
-      "Excel (Advanced)",
-      "Data Visualization",
-    ],
-  },
-  {
-    group: "Finance & Banking",
-    items: [
-      "Trade Finance / Letters of Credit",
-      "KYC / AML Compliance",
-      "Sanctions Screening (OFAC/EU)",
-      "Financial Modeling",
-      "Bloomberg Terminal",
-      "Transaction Banking",
-    ],
-  },
-  {
-    group: "Research & Methods",
-    items: [
-      "Econometrics (VAR, OLS)",
-      "Stata",
-      "Financial Risk Analysis",
-      "Time-Series Analysis",
-      "Database Design / RDBMS",
-      "Statistical Modeling",
-    ],
-  },
+/** Each skill points at the place it was used. */
+export const skills: { name: string; proof: string; href: string }[] = [
+  { name: "Regulatory correspondence", proof: "Submissions to CSSF, ESMA and the Central Bank of Luxembourg, Clearstream", href: "/experience#clearstream" },
+  { name: "KYC, AML and sanctions screening", proof: "Cross-border payments, Xalq Banki", href: "/projects/kyc-compliance-process-optimization" },
+  { name: "Trade finance", proof: "Letters of credit and guarantees, Asakabank", href: "/experience#asakabank" },
+  { name: "SQL (PostgreSQL, MySQL, T-SQL)", proof: "Client analysis for EBRD and ADB proposals", href: "/projects/trade-finance-reporting-client-analysis" },
+  { name: "Power BI and DAX", proof: "More than 20 dashboards, FZD Global", href: "/experience#fzd" },
+  { name: "Microsoft Fabric and dbt", proof: "Data pipelines and models, FZD Global", href: "/experience#fzd" },
+  { name: "Python (pandas, NumPy)", proof: "Inflation and risk models, JLU Giessen", href: "/experience#jlu" },
+  { name: "Econometrics (VAR, OLS, Stata)", proof: "Faculty working papers, JLU Giessen", href: "/experience#jlu" },
+  { name: "Power Automate and SharePoint", proof: "Paperless document workflow, Xalq Banki", href: "/projects/document-management-digitalization" },
+  { name: "AI agents (Copilot, Claude, Gemini)", proof: "Reporting and data-processing workflows", href: "/projects/process-automation-power-automate-ai-agents" },
 ];
 
 export const certifications = [
-  "Bloomberg Market Concepts (BMC) — Bloomberg",
-  "Bloomberg Finance Fundamentals — Bloomberg",
-  "dbt Fundamentals — dbt Labs",
-  "Microsoft Fabric — Udemy",
-  "Data Analyst in Power BI — DataCamp",
-  "SQL Certifications (Database Design, Data Manipulation, Relational Databases) — DataCamp",
-  "SQL Certificate — HackerRank",
-  "IELTS Academic — Band 7.5 — British Council",
+  { name: "Bloomberg Market Concepts", issuer: "Bloomberg" },
+  { name: "Bloomberg Finance Fundamentals", issuer: "Bloomberg" },
+  { name: "dbt Fundamentals", issuer: "dbt Labs" },
+  { name: "Data Analyst in Power BI", issuer: "DataCamp" },
+  { name: "SQL (database design, data manipulation, relational databases)", issuer: "DataCamp" },
 ];
 
 export const languages = [
-  "English (Full Professional — IELTS 7.5)",
-  "Russian (Full Professional)",
-  "Uzbek (Native)",
-  "German (Intermediate)",
+  { name: "Uzbek", level: "Native" },
+  { name: "English", level: "Full professional, IELTS 7.5" },
+  { name: "Russian", level: "Full professional" },
+  { name: "German", level: "B1 (upper), working towards B2" },
 ];
 
 export const education = [
   {
     period: "Sep 2024 – Present",
     school: "Justus Liebig University Giessen",
-    degree: "MSc in Economics of Global Risk — Applied Economics",
-    detail:
-      "Focus: financial risk modeling, inflation dynamics, applied econometrics. Tools: Python, Stata, Bloomberg Terminal.",
+    degree: "MSc in Economics of Global Risk, Applied Economics",
+    detail: "Financial risk modelling, inflation dynamics and applied econometrics.",
   },
   {
     period: "2020 – 2024",
     school: "Westminster International University in Tashkent",
-    degree: "BSc in Economics and Finance — Upper Second Class Honors (2:1)",
+    degree: "BSc in Economics and Finance, Upper Second Class Honours (2:1)",
     detail:
-      "UK-accredited curriculum (University of Westminster, London). Coursework: Financial Economics, Econometrics, Corporate Finance, Investment Analysis.",
+      "Degree awarded by the University of Westminster, London. Thesis: “The Impact of COVID-19 on G7 Financial Markets: Evidence from Granular Data.”",
   },
 ];
 
-export const experience = [
+export const experience: Role[] = [
   {
+    id: "clearstream",
     period: "Oct 2026 – Apr 2027",
     role: "Intern — Regulatory Correspondence and Compliance",
     org: "Clearstream Luxembourg (Deutsche Börse Group) · Luxembourg",
@@ -131,29 +78,33 @@ export const experience = [
     ],
   },
   {
+    id: "fzd",
     period: "Mar 2026 – Sep 2026",
     role: "Data Science & Reporting Intern",
     org: "FZD Global GmbH · Heidelberg, Germany",
     points: [
-      "Built and maintained interactive Power BI dashboards and management reports, translating raw operational and financial data into actionable insights for senior stakeholders.",
-      "Wrote and optimized SQL queries to extract, transform, and validate data, supporting recurring reporting workflows and ad hoc analytical requests.",
-      "Applied dbt for data transformation and modeling within the analytics pipeline, ensuring reproducibility and version control of data logic.",
-      "Used Microsoft Fabric to build and manage end-to-end data pipelines, integrating and centralizing data sources for streamlined analytics and reporting.",
-      "Collaborated cross-functionally to define KPIs and automate manual data processes, improving turnaround time on deliverables.",
+      "Built and maintained more than 20 Power BI dashboards and management reports for department leads and senior management.",
+      "Wrote and optimised SQL queries to extract, transform, and validate data, supporting recurring reporting workflows and ad hoc analytical requests.",
+      "Applied dbt for data transformation and modelling within the analytics pipeline, ensuring reproducibility and version control of data logic.",
+      "Built and managed end-to-end data pipelines in Microsoft Fabric, bringing separate data sources into one place.",
+      "Automated a recurring report from end to end, cutting turnaround from days to the same day.",
+      "Worked with teams across the company to define KPIs and reporting requirements.",
     ],
   },
   {
+    id: "jlu",
     period: "May 2025 – Oct 2026",
     role: "Research Assistant — Applied Economics",
     org: "Justus Liebig University Giessen · Giessen, Germany",
     points: [
       "Conducted quantitative research on inflation dynamics and financial risk using VAR and OLS regression methods.",
       "Developed and executed statistical models in Python and Stata over macroeconomic and financial time-series datasets.",
-      "Prepared data visualizations, regression tables, and research summaries for faculty working papers and presentations.",
+      "Prepared data visualisations, regression tables, and research summaries for faculty working papers and presentations.",
       "Collected and cleaned data from central bank databases, World Bank, and Bloomberg Terminal for analytical reproducibility.",
     ],
   },
   {
+    id: "xalq-banki",
     period: "May 2024 – Sep 2024",
     role: "Leading Expert — Transaction Department",
     org: "Xalq Banki (People's Bank of Uzbekistan) · Tashkent, Uzbekistan",
@@ -164,21 +115,23 @@ export const experience = [
     ],
   },
   {
+    id: "asakabank",
     period: "Sep 2022 – Aug 2023",
     role: "Trade Finance Specialist",
     org: "Asakabank · Tashkent, Uzbekistan",
     points: [
-      "Processed and structured trade finance instruments — letters of credit, bank guarantees, documentary collections — for corporate and institutional clients.",
+      "Structured and processed about 25 long-term letters of credit, along with bank guarantees and documentary collections, for corporate and institutional clients.",
       "Coordinated international grant disbursement and investment workflows with EBRD and the Asian Development Bank.",
       "Served as primary point of contact for trade finance clients across the full transaction lifecycle.",
     ],
   },
   {
+    id: "asakabank-it",
     period: "May 2021 – Sep 2021",
     role: "Information Technology Intern",
     org: "Asakabank · Tashkent, Uzbekistan",
     points: [
-      "Monitored performance and stability of core banking software across branches, supporting reduced system downtime.",
+      "Monitored performance and stability of core banking software across 8 branches, supporting reduced system downtime.",
       "Participated in User Acceptance Testing (UAT) for new banking software releases.",
       "Wrote basic SQL queries to pull and cross-check account records for the IT team's daily monitoring reports.",
       "Maintained Excel trackers for logging system incidents and test results across branches.",

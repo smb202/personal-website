@@ -1,25 +1,34 @@
 import type { Metadata } from "next";
-import { SectionHeading, ProjectCard } from "@/components/ui";
+import Link from "next/link";
 import { projects } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Projects — Murodjon Berdimurodov",
-  description: "Case studies in banking digitalization, compliance optimization, and trade finance analytics.",
+  title: "Projects",
+  description: "Case studies in AML monitoring, compliance, process automation and trade finance reporting.",
 };
 
 export default function ProjectsPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-6 py-16 sm:py-24">
-      <SectionHeading eyebrow="Case Studies" title="Projects" />
-      <p className="mt-4 max-w-2xl text-zinc-400">
-        Work at the intersection of banking operations and data — each project below links to a
-        full case study: the problem, the approach, and what changed.
+    <div className="pt-12 md:pt-20">
+      <h1 className="text-4xl font-semibold sm:text-5xl">Projects</h1>
+      <p className="mt-5 max-w-2xl text-lg text-muted">
+        Each one covers the problem, what I did and what changed. The first is a practice project on synthetic data.
+        The others come from my work.
       </p>
-      <div className="mt-10 grid gap-6 sm:grid-cols-2">
-        {projects.map((p, i) => (
-          <ProjectCard key={p.slug} p={p} index={i} />
+      <ol className="mt-12 border-t border-line">
+        {projects.map((p) => (
+          <li key={p.slug}>
+            <Link href={`/projects/${p.slug}`} className="group grid gap-x-8 gap-y-2 border-b border-line py-7 md:grid-cols-[11rem_1fr]">
+              <span className="text-muted tabular-nums">{p.period}</span>
+              <span className="block max-w-3xl">
+                <span className="block font-serif text-2xl leading-snug font-semibold group-hover:text-navy group-hover:underline group-hover:underline-offset-4">{p.title}</span>
+                <span className="mt-1 block text-muted">{p.sector}</span>
+                <span className="mt-3 block">{p.summary}</span>
+              </span>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   );
 }

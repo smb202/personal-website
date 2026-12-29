@@ -1,101 +1,77 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Reveal } from "@/components/ui";
 import { ProjectFlow } from "@/components/ProjectFlow";
 import { projects } from "@/lib/data";
+
+type ProjectPageProps = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const p = projects.find((x) => x.slug === slug);
-  if (!p) return {};
-  return { title: `${p.title} — Murodjon Berdimurodov`, description: p.summary };
+  const project = projects.find((p) => p.slug === slug);
+  return project ? { title: project.title, description: project.summary } : {};
 }
 
-export default async function ProjectPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const p = projects.find((x) => x.slug === slug);
-  if (!p) notFound();
+  const index = projects.findIndex((p) => p.slug === slug);
+  if (index === -1) notFound();
+  const p = projects[index];
+  const next = projects[(index + 1) % projects.length];
 
   return (
-    <article className="mx-auto w-full max-w-3xl px-6 py-16 sm:py-24">
-      <Reveal>
-        <Link href="/projects" className="font-mono text-sm text-cyan-400 transition-colors hover:text-cyan-300">
-          ← All projects
-        </Link>
-        <p className="mt-6 font-mono text-xs text-cyan-400">{p.period} · {p.sector}</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">{p.title}</h1>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {p.tags.map((t) => (
-            <span key={t} className="rounded-full bg-white/[0.04] px-2.5 py-1 text-xs text-zinc-400 ring-1 ring-inset ring-white/5">
-              {t}
-            </span>
-          ))}
-        </div>
-      </Reveal>
+    <article className="pt-10 md:pt-14">
+      <Link href="/projects" className="text-link">All projects</Link>
+      <h1 className="mt-8 max-w-4xl text-4xl leading-tight font-semibold sm:text-5xl">{p.title}</h1>
+      <p className="mt-4 text-muted">{p.sector}, {p.period}</p>
+      <p className="mt-5 max-w-3xl text-lg sm:text-xl">{p.summary}</p>
 
-      <Reveal delay={0.04}>
-        <ProjectFlow flows={p.flows} className="mt-10" />
-      </Reveal>
+      <ProjectFlow flows={p.flows} className="mt-10" />
 
-      <Reveal delay={0.08}>
-        <section className="mt-12">
-          <h2 className="font-mono text-sm uppercase tracking-wider text-indigo-300">Problem</h2>
-          <p className="mt-3 leading-relaxed text-zinc-300">{p.problem}</p>
+      <div className="mt-14 space-y-12">
+        <section className="grid gap-x-8 gap-y-3 md:grid-cols-[11rem_1fr]">
+          <h2 className="text-2xl font-semibold">Problem</h2>
+          <p className="max-w-2xl">{p.problem}</p>
         </section>
-      </Reveal>
-
-      <Reveal delay={0.12}>
-        <section className="mt-10">
-          <h2 className="font-mono text-sm uppercase tracking-wider text-indigo-300">Approach</h2>
-          <ol className="mt-3 space-y-3">
-            {p.approach.map((step, i) => (
-              <li key={i} className="flex gap-4 rounded-xl border border-white/5 bg-white/[0.03] p-4">
-                <span className="font-mono text-sm text-cyan-400">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-sm leading-relaxed text-zinc-300">{step}</span>
-              </li>
+        <section className="grid gap-x-8 gap-y-3 md:grid-cols-[11rem_1fr]">
+          <h2 className="text-2xl font-semibold">What I did</h2>
+          <ul className="max-w-2xl list-disc space-y-2 pl-5 marker:text-navy">
+            {p.approach.map((step) => (
+              <li key={step}>{step}</li>
             ))}
-          </ol>
+          </ul>
         </section>
-      </Reveal>
-
-      <Reveal delay={0.16}>
-        <section className="mt-10">
-          <h2 className="font-mono text-sm uppercase tracking-wider text-indigo-300">Outcome</h2>
-          <p className="mt-3 rounded-2xl border border-cyan-400/15 bg-gradient-to-br from-indigo-500/10 to-cyan-400/5 p-6 leading-relaxed text-zinc-200">
-            {p.outcome}
-          </p>
+        {p.sample && (
+          <section className="grid gap-x-8 gap-y-3 md:grid-cols-[11rem_minmax(0,1fr)]">
+            <h2 className="text-2xl font-semibold">Example</h2>
+            <div className="min-w-0">
+              <h3 className="font-sans font-semibold">{p.sample.title}</h3>
+              <p className="mt-1 max-w-2xl text-muted">{p.sample.note}</p>
+              <pre tabIndex={0} role="region" aria-label={p.sample.title} className="mt-4 overflow-x-auto bg-navy-dark p-5 text-sm leading-relaxed text-white">
+                <code>{p.sample.code}</code>
+              </pre>
+            </div>
+          </section>
+        )}
+        <section className="grid gap-x-8 gap-y-3 md:grid-cols-[11rem_1fr]">
+          <h2 className="text-2xl font-semibold">Result</h2>
+          <p className="max-w-2xl">{p.outcome}</p>
         </section>
-      </Reveal>
+        <section className="grid gap-x-8 gap-y-3 md:grid-cols-[11rem_1fr]">
+          <h2 className="text-2xl font-semibold">Tools</h2>
+          <p className="max-w-2xl">{p.tags.join(", ")}</p>
+        </section>
+      </div>
 
-      <Reveal delay={0.2}>
-        <div className="mt-14 flex flex-wrap gap-3">
-          <Link
-            href="/#contact"
-            className="rounded-full bg-indigo-500 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-indigo-400"
-          >
-            Discuss a similar project
-          </Link>
-          <Link
-            href="/projects"
-            className="rounded-full px-5 py-2.5 text-sm font-semibold text-zinc-200 ring-1 ring-inset ring-white/15 transition-all hover:-translate-y-0.5 hover:bg-white/5"
-          >
-            More case studies
-          </Link>
-        </div>
-      </Reveal>
+      <p className="mt-16 border-t border-line pt-6">
+        Next project: <Link href={`/projects/${next.slug}`} className="text-link font-medium">{next.title}</Link>
+      </p>
     </article>
   );
 }

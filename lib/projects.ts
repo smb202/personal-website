@@ -11,6 +11,7 @@ export type Project = {
   problem: string;
   approach: string[];
   outcome: string;
+  sample?: { title: string; note: string; code: string };
   featured?: boolean;
   /** Drawn from the case study itself. A diagram, never a product screenshot. */
   flows: Flow[];
@@ -21,9 +22,9 @@ export const projects: Project[] = [
     slug: "aml-transaction-monitoring-lakehouse",
     period: "2026 – Ongoing",
     title: "AML / Transaction Monitoring Lakehouse",
-    sector: "Practice Project — Synthetic Data",
+    sector: "Self-initiated, synthetic data",
     summary:
-      "Self-initiated practice project, not client work. End-to-end synthetic AML screening pipeline: IBM-labeled laundering typologies (smurfing, layering, structuring) cross-referenced against live OFAC, EU, and UN sanctions lists in a medallion lakehouse.",
+      "A transaction-monitoring prototype that looks for smurfing, layering and structuring, and checks names against live OFAC, EU and UN sanctions lists. Self-initiated, built on synthetic data.",
     tags: ["Python", "SQL", "Microsoft Fabric", "Power BI"],
     problem:
       "Laundering patterns such as smurfing, layering and structuring only show up across many transactions, and real transaction data cannot be shared publicly. This self-initiated project uses IBM's synthetic AML dataset, where laundering cases are labelled, to build and check monitoring logic in the open.",
@@ -36,6 +37,30 @@ export const projects: Project[] = [
     outcome:
       "An ongoing working prototype that runs from raw synthetic transactions to an analyst-facing alert view. It is a practice project on synthetic data and has not been used in a bank.",
     featured: true,
+    sample: {
+      title: "What a structuring rule looks like",
+      note: "Simplified T-SQL written to explain the idea. The thresholds are examples, not the ones used in the project.",
+      code: `-- Accounts with three or more payments just under 10,000 within three days
+WITH near_limit AS (
+  SELECT account_id, txn_date, amount
+  FROM   silver.transactions
+  WHERE  amount >= 8000 AND amount < 10000
+),
+window_start AS (
+  SELECT DISTINCT account_id, txn_date FROM near_limit
+)
+SELECT   s.account_id,
+         s.txn_date    AS window_start,
+         COUNT(*)      AS payments,
+         SUM(n.amount) AS total
+FROM     window_start s
+JOIN     near_limit n
+  ON     n.account_id = s.account_id
+ AND     n.txn_date  >= s.txn_date
+ AND     n.txn_date  <  DATEADD(day, 3, s.txn_date)
+GROUP BY s.account_id, s.txn_date
+HAVING   COUNT(*) >= 3;`,
+    },
     flows: [
       {
         stages: [
@@ -45,35 +70,6 @@ export const projects: Project[] = [
           { title: "Gold", boxes: ["Analytics-ready"] },
           { title: "Detection", boxes: ["T-SQL rules", "Fuzzy name match"] },
           { title: "Power BI", boxes: ["Alerts", "Case review"] },
-        ],
-      },
-    ],
-  },
-  {
-    slug: "process-automation-power-automate-ai-agents",
-    period: "Ongoing",
-    title: "Process Automation with Power Automate & AI Agents",
-    sector: "Operations / Process Automation",
-    summary:
-      "Built and deployed Power Automate workflows and AI-powered agents to streamline repetitive operational processes and accelerate reporting.",
-    tags: ["Power Automate", "Power Platform", "AI Agents", "Copilot", "Claude", "Gemini", "SharePoint", "Excel"],
-    problem:
-      "Repetitive operational processes — document routing, approvals and cross-department data consolidation — relied on manual handling, slowing turnaround and tying up time in low-value work.",
-    approach: [
-      "Built and deployed workflow automations in Microsoft Power Automate to take over repetitive operational steps.",
-      "Designed automated flows for document routing, approval workflows and data consolidation across departments, using SharePoint and Excel as the data layer.",
-      "Integrated AI agents (Copilot, Claude, Gemini) into reporting and data processing pipelines.",
-    ],
-    outcome:
-      "Reduced manual handling and improved turnaround time on routine processes, while AI-assisted pipelines accelerated insight generation and cut manual effort in reporting.",
-    featured: true,
-    flows: [
-      {
-        stages: [
-          { title: "Inputs", boxes: ["SharePoint", "Excel"] },
-          { title: "Power Automate", boxes: ["Document routing", "Approvals", "Consolidation"] },
-          { title: "AI agents", boxes: ["Copilot", "Claude", "Gemini"] },
-          { title: "Output", boxes: ["Reports"] },
         ],
       },
     ],
@@ -171,6 +167,34 @@ export const projects: Project[] = [
           { title: "SQL", boxes: ["Volume", "Product mix", "Repayment"] },
           { title: "Excel", boxes: ["Recurring dashboards"] },
           { title: "Proposals", boxes: ["EBRD", "ADB"] },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "process-automation-power-automate-ai-agents",
+    period: "Ongoing",
+    title: "Process Automation with Power Automate & AI Agents",
+    sector: "Operations / Process Automation",
+    summary:
+      "Built and deployed Power Automate workflows and AI-powered agents to streamline repetitive operational processes and accelerate reporting.",
+    tags: ["Power Automate", "Power Platform", "AI Agents", "Copilot", "Claude", "Gemini", "SharePoint", "Excel"],
+    problem:
+      "Repetitive operational processes — document routing, approvals and cross-department data consolidation — relied on manual handling, slowing turnaround and tying up time in low-value work.",
+    approach: [
+      "Built and deployed workflow automations in Microsoft Power Automate to take over repetitive operational steps.",
+      "Designed automated flows for document routing, approval workflows and data consolidation across departments, using SharePoint and Excel as the data layer.",
+      "Integrated AI agents (Copilot, Claude, Gemini) into reporting and data processing pipelines.",
+    ],
+    outcome:
+      "Reduced manual handling and improved turnaround time on routine processes, while AI-assisted pipelines accelerated insight generation and cut manual effort in reporting.",
+    flows: [
+      {
+        stages: [
+          { title: "Inputs", boxes: ["SharePoint", "Excel"] },
+          { title: "Power Automate", boxes: ["Document routing", "Approvals", "Consolidation"] },
+          { title: "AI agents", boxes: ["Copilot", "Claude", "Gemini"] },
+          { title: "Output", boxes: ["Reports"] },
         ],
       },
     ],

@@ -1,48 +1,58 @@
 @import "tailwindcss";
 
 @theme {
-  --color-base: #0a0e17;
-  --color-panel: rgba(255, 255, 255, 0.03);
-  --color-edge: rgba(255, 255, 255, 0.05);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-paper: #f7f8f8;
+  --color-panel: #eef1f3;
+  --color-line: #d3d8dd;
+  --color-ink: #14191f;
+  --color-muted: #4a5561;
+  --color-navy: #1b3a5c;
+  --color-navy-dark: #102740;
+  /* chart series: checked for colour-blind separation and 3:1 contrast on paper */
+  --color-series-inflation: #b8570f;
+  --color-series-rate: #1f5c99;
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
-  background-color: #0a0e17;
-  color: #f4f4f5;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  text-wrap: balance;
 }
 
 ::selection {
-  background: rgba(99, 102, 241, 0.4);
+  background: var(--color-navy);
+  color: #fff;
 }
 
-/* hairline grid backdrop used behind the hero, echoing chart paper */
-.chart-grid {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 30%, transparent 75%);
+:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-/* market-ticker strip */
-@keyframes ticker {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.ticker-track {
-  animation: ticker 38s linear infinite;
-}
-.ticker-track:hover {
-  animation-play-state: paused;
+@utility text-link {
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-navy) 35%, transparent);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 150ms;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ticker-track { animation: none; }
   html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
 }
