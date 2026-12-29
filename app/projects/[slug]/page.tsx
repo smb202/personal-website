@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/ui";
+import { ProjectFlow } from "@/components/ProjectFlow";
 import { projects } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -43,6 +44,10 @@ export default async function ProjectPage({
             </span>
           ))}
         </div>
+      </Reveal>
+
+      <Reveal delay={0.04}>
+        <ProjectFlow flows={p.flows} className="mt-10" />
       </Reveal>
 
       <Reveal delay={0.08}>

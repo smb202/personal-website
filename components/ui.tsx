@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Download } from "lucide-react";
+import { ProjectFlowPreview } from "@/components/ProjectFlow";
 import { site, tickerStats, type Project } from "@/lib/data";
 
 /* ---------- motion helpers ---------- */
@@ -188,7 +189,8 @@ export function ProjectCard({ p, index }: { p: Project; index: number }) {
             <ArrowUpRight className="h-4 w-4 text-cyan-300" aria-hidden />
           </div>
         </div>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">{p.summary}</p>
+        <ProjectFlowPreview flow={p.flows[p.flows.length - 1]} />
+        <p className="mt-4 flex-1 text-sm leading-relaxed text-zinc-400">{p.summary}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {p.tags.map((t) => (
             <span

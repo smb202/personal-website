@@ -96,7 +96,7 @@ export default function Home() {
             action={{ href: "/projects", label: "View all projects" }}
           />
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
-            {projects.map((p, i) => (
+            {projects.filter((p) => p.featured).map((p, i) => (
               <ProjectCard key={p.slug} p={p} index={i} />
             ))}
           </div>

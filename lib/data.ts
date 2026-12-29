@@ -33,95 +33,7 @@ export const tickerStats = [
   { label: "BASE", value: "GIESSEN, DE", delta: "●" },
 ];
 
-export type Project = {
-  slug: string;
-  period: string;
-  title: string;
-  sector: string;
-  summary: string;
-  tags: string[];
-  problem: string;
-  approach: string[];
-  outcome: string;
-};
-
-export const projects: Project[] = [
-  {
-    slug: "process-automation-power-automate-ai-agents",
-    period: "Ongoing",
-    title: "Process Automation with Power Automate & AI Agents",
-    sector: "Operations / Process Automation",
-    summary:
-      "Built and deployed Power Automate workflows and AI-powered agents to streamline repetitive operational processes and accelerate reporting.",
-    tags: ["Power Automate", "Power Platform", "AI Agents", "Copilot", "Claude", "Gemini", "SharePoint", "Excel"],
-    problem:
-      "Repetitive operational processes — document routing, approvals and cross-department data consolidation — relied on manual handling, slowing turnaround and tying up time in low-value work.",
-    approach: [
-      "Built and deployed workflow automations in Microsoft Power Automate to take over repetitive operational steps.",
-      "Designed automated flows for document routing, approval workflows and data consolidation across departments, using SharePoint and Excel as the data layer.",
-      "Integrated AI agents (Copilot, Claude, Gemini) into reporting and data processing pipelines.",
-    ],
-    outcome:
-      "Reduced manual handling and improved turnaround time on routine processes, while AI-assisted pipelines accelerated insight generation and cut manual effort in reporting.",
-  },
-  {
-    slug: "document-management-digitalization",
-    period: "May 2024 – Sep 2024",
-    title: "Document Management Digitalization",
-    sector: "Banking Sector",
-    summary:
-      "Replaced paper-based document workflows with an electronic DMS, automating onboarding and cutting manual processing time.",
-    tags: ["SharePoint", "Power Automate", "Power BI", "Excel", "MS Office"],
-    problem:
-      "Client onboarding and internal document handling ran on paper: physical signatures, manual filing, and no searchable record of document status. Processing was slow, error-prone, and impossible to monitor.",
-    approach: [
-      "Mapped the end-to-end document lifecycle and identified the manual handoffs responsible for most delays.",
-      "Designed an electronic document management structure in SharePoint with metadata-driven classification.",
-      "Built Power Automate flows to route documents for review and approval automatically.",
-      "Created a Power BI monitoring view so management could track throughput and bottlenecks.",
-    ],
-    outcome:
-      "Onboarding paperwork moved fully electronic, manual processing time dropped significantly, and document status became visible in real time instead of living in filing cabinets.",
-  },
-  {
-    slug: "kyc-compliance-process-optimization",
-    period: "May 2024 – Sep 2024",
-    title: "KYC / Compliance Process Optimization",
-    sector: "Banking Sector — Compliance",
-    summary:
-      "Reviewed and tightened KYC screening workflows, embedding sanctions-list checks directly into daily transaction processing.",
-    tags: ["Compliance", "KYC/AML", "Sanctions Screening", "Excel", "Reporting"],
-    problem:
-      "KYC screening and sanctions checks (OFAC/EU lists) ran as separate, partly manual steps outside the daily transaction flow — creating compliance risk and duplicated effort.",
-    approach: [
-      "Audited the existing KYC screening workflow against regulatory requirements and internal policy.",
-      "Embedded sanctions-list checks directly into daily transaction processing rather than as an after-the-fact review.",
-      "Standardized escalation paths and documentation for flagged cases.",
-      "Built structured Excel reporting so compliance officers could evidence every screening decision.",
-    ],
-    outcome:
-      "Screening became a built-in step of transaction processing instead of a parallel task, reducing the risk of missed checks and giving the compliance team a clean audit trail.",
-  },
-  {
-    slug: "trade-finance-reporting-client-analysis",
-    period: "Sep 2022 – Aug 2023",
-    title: "Trade Finance Reporting & Client Analysis",
-    sector: "Trade Finance / International Banking",
-    summary:
-      "Built SQL-driven reporting on transaction data to surface high-performing clients and support investment proposals to EBRD and ADB.",
-    tags: ["SQL", "Excel", "Dashboards", "PowerPoint", "Client Analytics"],
-    problem:
-      "The trade finance desk needed evidence-based client analysis to back investment proposals to development banks (EBRD, ADB) — but transaction data sat in raw exports with no systematic reporting.",
-    approach: [
-      "Wrote SQL queries over transaction data to segment clients by volume, product mix, and repayment behavior.",
-      "Built recurring Excel dashboards tracking letter-of-credit and trade finance activity.",
-      "Identified high-performing clients suitable for inclusion in funding proposals.",
-      "Packaged the analysis into PowerPoint materials used in proposals to EBRD and ADB.",
-    ],
-    outcome:
-      "Client selection for investment proposals moved from judgment calls to transaction-level evidence, strengthening the bank's case in front of EBRD and ADB.",
-  },
-];
+export { projects, type Project, type Flow } from "./projects";
 
 export const skills = [
   {
@@ -219,23 +131,58 @@ export const experience = [
     ],
   },
   {
-    period: "May 2024 – Sep 2024",
-    role: "Banking Operations & Compliance",
-    org: "Banking Sector",
+    period: "Mar 2026 – Sep 2026",
+    role: "Data Science & Reporting Intern",
+    org: "FZD Global GmbH · Heidelberg, Germany",
     points: [
-      "Drove document management digitalization, replacing paper workflows with an electronic DMS.",
-      "Optimized KYC screening, embedding sanctions-list checks into daily transaction processing.",
-      "Built Power BI and Excel reporting for management oversight.",
+      "Built and maintained interactive Power BI dashboards and management reports, translating raw operational and financial data into actionable insights for senior stakeholders.",
+      "Wrote and optimized SQL queries to extract, transform, and validate data, supporting recurring reporting workflows and ad hoc analytical requests.",
+      "Applied dbt for data transformation and modeling within the analytics pipeline, ensuring reproducibility and version control of data logic.",
+      "Used Microsoft Fabric to build and manage end-to-end data pipelines, integrating and centralizing data sources for streamlined analytics and reporting.",
+      "Collaborated cross-functionally to define KPIs and automate manual data processes, improving turnaround time on deliverables.",
+    ],
+  },
+  {
+    period: "May 2025 – Oct 2026",
+    role: "Research Assistant — Applied Economics",
+    org: "Justus Liebig University Giessen · Giessen, Germany",
+    points: [
+      "Conducted quantitative research on inflation dynamics and financial risk using VAR and OLS regression methods.",
+      "Developed and executed statistical models in Python and Stata over macroeconomic and financial time-series datasets.",
+      "Prepared data visualizations, regression tables, and research summaries for faculty working papers and presentations.",
+      "Collected and cleaned data from central bank databases, World Bank, and Bloomberg Terminal for analytical reproducibility.",
+    ],
+  },
+  {
+    period: "May 2024 – Sep 2024",
+    role: "Leading Expert — Transaction Department",
+    org: "Xalq Banki (People's Bank of Uzbekistan) · Tashkent, Uzbekistan",
+    points: [
+      "Managed end-to-end processing of international payment transactions across correspondent banking networks with a zero-violation compliance record.",
+      "Verified cross-border transfers against OFAC/EU/UN sanctions lists and KYC/AML requirements.",
+      "Initiated and led implementation of an electronic documentation system, reducing manual processing time and improving audit traceability.",
     ],
   },
   {
     period: "Sep 2022 – Aug 2023",
-    role: "Trade Finance Analyst",
-    org: "International Banking",
+    role: "Trade Finance Specialist",
+    org: "Asakabank · Tashkent, Uzbekistan",
     points: [
-      "Built SQL-driven reporting on trade finance transaction data.",
-      "Surfaced high-performing clients to support investment proposals to EBRD and ADB.",
-      "Handled letters of credit, international transactions, and client analytics.",
+      "Processed and structured trade finance instruments — letters of credit, bank guarantees, documentary collections — for corporate and institutional clients.",
+      "Coordinated international grant disbursement and investment workflows with EBRD and the Asian Development Bank.",
+      "Served as primary point of contact for trade finance clients across the full transaction lifecycle.",
+    ],
+  },
+  {
+    period: "May 2021 – Sep 2021",
+    role: "Information Technology Intern",
+    org: "Asakabank · Tashkent, Uzbekistan",
+    points: [
+      "Monitored performance and stability of core banking software across branches, supporting reduced system downtime.",
+      "Participated in User Acceptance Testing (UAT) for new banking software releases.",
+      "Wrote basic SQL queries to pull and cross-check account records for the IT team's daily monitoring reports.",
+      "Maintained Excel trackers for logging system incidents and test results across branches.",
+      "Helped write scripts to automate repetitive data-checking tasks, under guidance from senior IT staff.",
     ],
   },
 ];

@@ -4,7 +4,7 @@ import { experience, education } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Experience — Murodjon Berdimurodov",
-  description: "Professional experience in banking operations, compliance, and trade finance analytics.",
+  description: "Professional experience of Murodjon Berdimurodov across regulatory compliance, financial data analytics, applied economics research, and banking — trade finance, compliance, and transaction operations.",
 };
 
 export default function ExperiencePage() {

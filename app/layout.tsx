@@ -31,7 +31,7 @@ const jsonLd = {
   url: site.url,
   image: `${site.url}/images/avatar-podium.jpg`,
   jobTitle: site.role,
-  worksFor: { "@type": "Organization", name: "FZD Global GmbH" },
+  worksFor: { "@type": "Organization", name: "Clearstream (Deutsche Börse Group)" },
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: "Justus Liebig University Giessen" },
     { "@type": "CollegeOrUniversity", name: "Westminster International University in Tashkent" },
