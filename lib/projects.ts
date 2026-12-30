@@ -75,6 +75,53 @@ HAVING   COUNT(*) >= 3;`,
     ],
   },
   {
+    slug: "process-automation-power-automate-ai-agents",
+    period: "in testing, planned for the first quarter of 2027",
+    title: "Access Revalidation with Power Automate & AI Agents",
+    sector: "Regulatory compliance",
+    summary:
+      "During my last internship, I built an automated version of the quarterly check of who still needs access to a portal for submitting reports to the authorities. It covers about 40 managers and 60 users.",
+    tags: ["Power Automate", "Approvals", "Microsoft Lists", "SharePoint", "AI Agents (internal company tool)"],
+    problem:
+      "Access to the portal has to be revalidated every quarter. About 40 managers must confirm whether their employees, around 60 users in total, still need it. Every answer has to be recorded, checked and kept as proof.",
+    approach: [
+      "Built a flow that sends every manager an approval request asking whether their employees still need access.",
+      "Built a second flow that stores every reply in a Microsoft List, updates the comments and emails our team when the revalidation is finished.",
+      "Kept a manual check in the middle: the team reviews the file and confirms its content before anything is reported.",
+      "Set up an AI agent in the company’s internal AI tool that then writes the report and sends me the final version.",
+      "Saved the emails to managers, with the details of each reply, in SharePoint as proof.",
+    ],
+    outcome:
+      "The process is being tested and is planned for the revalidation at the end of the first quarter of 2027. Managers will still decide on access and the team will still confirm the result, while the flows handle the requests, records and proof.",
+    featured: true,
+    flows: [
+      {
+        label: "1. Ask the managers",
+        stages: [
+          { title: "Every quarter", boxes: ["Revalidation starts"] },
+          { title: "Approval request", boxes: ["Sent to about 40 managers"] },
+          { title: "Manager decides", boxes: ["Still needed", "No longer needed"] },
+        ],
+      },
+      {
+        label: "2. Record and review",
+        stages: [
+          { title: "Microsoft List", boxes: ["Reply stored", "Comments updated"] },
+          { title: "Email to the team", boxes: ["Ready for review"] },
+          { title: "Team confirms", boxes: ["File and content checked"] },
+        ],
+      },
+      {
+        label: "3. Report and keep proof",
+        stages: [
+          { title: "AI agent", boxes: ["Writes the report"] },
+          { title: "SharePoint", boxes: ["Emails to managers", "Details of each reply"] },
+          { title: "Final report", boxes: ["Sent by email"] },
+        ],
+      },
+    ],
+  },
+  {
     slug: "document-management-digitalization",
     period: "May 2024 – Sep 2024",
     title: "Document Management Digitalization",
@@ -92,7 +139,6 @@ HAVING   COUNT(*) >= 3;`,
     ],
     outcome:
       "Onboarding paperwork moved fully electronic, manual processing time dropped significantly, and document status became visible in real time instead of living in filing cabinets.",
-    featured: true,
     flows: [
       {
         stages: [
@@ -167,34 +213,6 @@ HAVING   COUNT(*) >= 3;`,
           { title: "SQL", boxes: ["Volume", "Product mix", "Repayment"] },
           { title: "Excel", boxes: ["Recurring dashboards"] },
           { title: "Proposals", boxes: ["EBRD", "ADB"] },
-        ],
-      },
-    ],
-  },
-  {
-    slug: "process-automation-power-automate-ai-agents",
-    period: "Ongoing",
-    title: "Process Automation with Power Automate & AI Agents",
-    sector: "Operations / Process Automation",
-    summary:
-      "Built and deployed Power Automate workflows and AI-powered agents to streamline repetitive operational processes and accelerate reporting.",
-    tags: ["Power Automate", "Power Platform", "AI Agents", "Copilot", "Claude", "Gemini", "SharePoint", "Excel"],
-    problem:
-      "Repetitive operational processes — document routing, approvals and cross-department data consolidation — relied on manual handling, slowing turnaround and tying up time in low-value work.",
-    approach: [
-      "Built and deployed workflow automations in Microsoft Power Automate to take over repetitive operational steps.",
-      "Designed automated flows for document routing, approval workflows and data consolidation across departments, using SharePoint and Excel as the data layer.",
-      "Integrated AI agents (Copilot, Claude, Gemini) into reporting and data processing pipelines.",
-    ],
-    outcome:
-      "Reduced manual handling and improved turnaround time on routine processes, while AI-assisted pipelines accelerated insight generation and cut manual effort in reporting.",
-    flows: [
-      {
-        stages: [
-          { title: "Inputs", boxes: ["SharePoint", "Excel"] },
-          { title: "Power Automate", boxes: ["Document routing", "Approvals", "Consolidation"] },
-          { title: "AI agents", boxes: ["Copilot", "Claude", "Gemini"] },
-          { title: "Output", boxes: ["Reports"] },
         ],
       },
     ],
@@ -302,7 +320,7 @@ export const projectGroups = [
   },
   {
     title: "Automation",
-    slugs: ["document-management-digitalization", "process-automation-power-automate-ai-agents"],
+    slugs: ["process-automation-power-automate-ai-agents", "document-management-digitalization"],
   },
   {
     title: "Trade finance and funding",

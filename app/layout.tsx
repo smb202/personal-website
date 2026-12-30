@@ -18,26 +18,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description: site.description },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  url: site.url,
-  image: `${site.url}/images/avatar-podium.jpg`,
-  jobTitle: "Intern, Regulatory Correspondence and Compliance",
-  worksFor: { "@type": "Organization", name: "Clearstream (Deutsche Börse Group)" },
-  affiliation: { "@type": "CollegeOrUniversity", name: "Justus Liebig University Giessen" },
-  alumniOf: { "@type": "CollegeOrUniversity", name: "Westminster International University in Tashkent" },
-  knowsAbout: ["Regulatory compliance", "AML and sanctions screening", "Trade finance", "SQL", "Python", "Power BI", "Econometrics"],
-  sameAs: [site.linkedin, site.github],
-};
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${plex.variable} ${sourceSerif.variable} antialiased`}>
-      <head>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      </head>
       <body className="flex min-h-dvh flex-col font-sans text-[1.0625rem] leading-relaxed">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-40 focus:bg-white focus:p-3">
           Skip to content

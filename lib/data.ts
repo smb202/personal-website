@@ -27,8 +27,8 @@ export const skills: { name: string; proof: string; href: string }[] = [
   { name: "Microsoft Fabric and dbt", proof: "Data pipelines and models, FZD Global", href: "/experience#fzd" },
   { name: "Python (pandas, NumPy)", proof: "Inflation and risk models, JLU Giessen", href: "/experience#jlu" },
   { name: "Econometrics (VAR, OLS, Stata)", proof: "Faculty working papers, JLU Giessen", href: "/experience#jlu" },
-  { name: "Power Automate and SharePoint", proof: "Paperless document workflow, Xalq Banki", href: "/projects/document-management-digitalization" },
-  { name: "AI agents (Copilot, Claude, Gemini)", proof: "Reporting and data-processing workflows", href: "/projects/process-automation-power-automate-ai-agents" },
+  { name: "Power Automate and SharePoint", proof: "Quarterly access revalidation, last internship", href: "/projects/process-automation-power-automate-ai-agents" },
+  { name: "AI agents and LLM integration", proof: "Access revalidation report, last internship", href: "/projects/process-automation-power-automate-ai-agents" },
 ];
 
 export const certifications = [

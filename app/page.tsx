@@ -6,11 +6,27 @@ import { InflationChart } from "@/components/InflationChart";
 import { ProjectArt } from "@/components/project-art";
 import { experience, projects, site } from "@/lib/data";
 
+/** Tells search engines who this site is about. Home page only. */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: site.url,
+  image: `${site.url}/images/avatar-podium.jpg`,
+  jobTitle: "Intern, Regulatory Correspondence and Compliance",
+  worksFor: { "@type": "Organization", name: "Clearstream (Deutsche Börse Group)" },
+  affiliation: { "@type": "CollegeOrUniversity", name: "Justus Liebig University Giessen" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Westminster International University in Tashkent" },
+  knowsAbout: ["Regulatory compliance", "AML and sanctions screening", "Trade finance", "SQL", "Python", "Power BI", "Econometrics"],
+  sameAs: [site.linkedin, site.github],
+};
+
 export default function Home() {
   const [lead, ...others] = projects.filter((p) => p.featured);
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="grid items-end gap-10 pt-12 pb-16 md:grid-cols-[1fr_17rem] md:gap-16 md:pt-20 lg:grid-cols-[1fr_20rem]">
         <div>
           <h1 className="text-[2.6rem] leading-[1.08] font-semibold tracking-[-0.015em] sm:text-6xl lg:text-7xl">{site.headline}</h1>

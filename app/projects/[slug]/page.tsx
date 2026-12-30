@@ -18,7 +18,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  return project ? { title: project.title, description: project.summary } : {};
+  if (!project) return {};
+  const { title, summary: description } = project;
+  // Shared project links get their own text and no image: the site's image shows an employer's sign.
+  return {
+    title,
+    description,
+    openGraph: { type: "article", title, description, url: `/projects/${slug}`, images: [] },
+    twitter: { card: "summary", title, description, images: [] },
+  };
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {

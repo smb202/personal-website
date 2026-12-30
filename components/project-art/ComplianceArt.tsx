@@ -60,32 +60,57 @@ export function DocumentArt() {
   );
 }
 
+/** Answers in the drawn list. One employee no longer needs access. */
+const ANSWERS = [true, true, false, true];
+const MANAGERS_Y = [84, 150, 216];
+
 export function AutomationArt() {
   return (
-    <Canvas label="A file enters a flow, goes to an approval step, returns if rejected, and otherwise passes to an AI agent that prepares the report">
-      <path d="M92 124H140M238 124H282M352 124H384" strokeWidth={2.5} className="stroke-navy" />
-      <ArrowHead x={148} y={124} />
-      <ArrowHead x={290} y={124} />
-      <ArrowHead x={392} y={124} />
-      <path d="M194 176V226H58V172" fill="none" strokeWidth={2.5} strokeDasharray="6 4" className="stroke-flag" />
-      <ArrowHead x={58} y={162} rotate={-90} className="fill-flag" />
-      <Label x={126} y={250}>Sent back</Label>
+    <Canvas label="Managers confirm who still needs access, the answers land in a list, the team checks it, and an AI agent writes the report">
+      <Label x={48} y={40}>Managers</Label>
+      {MANAGERS_Y.map((y) => (
+        <g key={y}>
+          <path d={`M72 ${y}C106 ${y} 100 150 134 150`} fill="none" strokeWidth={2} className="stroke-navy" />
+          <circle cx={48} cy={y - 11} r={9} className="fill-navy" />
+          <path d={`M30 ${y + 19}a18 17 0 0 1 36 0Z`} className="fill-navy" />
+        </g>
+      ))}
+      <ArrowHead x={144} y={150} />
 
-      <path d="M26 86H72L90 104V158H26Z" strokeWidth={1.5} className="fill-white stroke-muted" />
-      <Lines x={38} y={112} widths={[38, 28, 38]} gap={12} />
-      <Label x={58} y={70}>File</Label>
+      <Label x={204} y={40}>Answers</Label>
+      <rect x={150} y={62} width={108} height={176} className="fill-white" />
+      <rect x={150} y={62} width={108} height={18} className="fill-navy" />
+      {ANSWERS.map((isNeeded, i) => {
+        const y = 102 + i * 37;
+        return (
+          <g key={i}>
+            <Lines x={162} y={y - 7} widths={[46, 30]} gap={10} />
+            <circle cx={238} cy={y} r={11} className={isNeeded ? "fill-navy" : "fill-flag"} />
+            {isNeeded ? (
+              <Tick x={237} y={y} />
+            ) : (
+              <path d={`M234 ${y - 4}l8 8m0 -8l-8 8`} strokeWidth={2.5} className="stroke-white" />
+            )}
+          </g>
+        );
+      })}
 
-      <path d="M194 76L240 124L194 172L148 124Z" className="fill-navy" />
-      <Tick x={193} y={124} />
-      <Label x={194} y={62}>Approval</Label>
+      <path d="M258 150H280M340 150H352M404 150H412" strokeWidth={2.5} className="stroke-navy" />
+      <ArrowHead x={290} y={150} />
+      <ArrowHead x={361} y={150} />
+      <ArrowHead x={421} y={150} />
 
-      <circle cx={322} cy={124} r={32} className="fill-navy" />
-      <path d="M322 104q3 17 20 20q-17 3 -20 20q-3 -17 -20 -20q17 -3 20 -20Z" className="fill-white" />
-      <Label x={322} y={70}>AI agent</Label>
+      <Label x={315} y={106}>Check</Label>
+      <path d="M315 125L340 150L315 175L290 150Z" className="fill-navy" />
+      <Tick x={314} y={150} />
 
-      <rect x={396} y={84} width={62} height={80} strokeWidth={1.5} className="fill-white stroke-muted" />
-      <path d="M410 148V128M424 148V112M438 148V120" strokeWidth={8} className="stroke-navy" />
-      <Label x={427} y={70}>Report</Label>
+      <Label x={382} y={210}>AI agent</Label>
+      <circle cx={382} cy={150} r={22} className="fill-navy" />
+      <path d="M382 136q2 12 14 14q-12 2 -14 14q-2 -12 -14 -14q12 -2 14 -14Z" className="fill-white" />
+
+      <Label x={444} y={106}>Report</Label>
+      <rect x={423} y={122} width={42} height={56} strokeWidth={1.5} className="fill-white stroke-muted" />
+      <Lines x={431} y={132} widths={[26, 18, 26, 20]} gap={11} />
     </Canvas>
   );
 }
