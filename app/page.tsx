@@ -50,7 +50,10 @@ export default function Home() {
           <p className="mt-2 text-muted">{lead.sector}, {lead.period}</p>
           <p className="mt-3 max-w-3xl">{lead.summary}</p>
           <div className="mt-6"><ProjectArt slug={lead.slug} /></div>
-          <Link href={`/projects/${lead.slug}`} className="text-link mt-5 inline-block font-medium">Read the AML case study</Link>
+          <div className="mt-3 flex flex-wrap gap-x-7">
+            <Link href={`/projects/${lead.slug}`} className="text-link inline-flex min-h-11 items-center font-medium">Read the AML case study</Link>
+            <Link href={`/projects/${lead.slug}#name-screening`} className="text-link inline-flex min-h-11 items-center font-medium">Try the name-screening demo</Link>
+          </div>
         </article>
 
         <div className="mt-14 grid gap-x-12 gap-y-10 border-t border-line pt-10 md:grid-cols-2">

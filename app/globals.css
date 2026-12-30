@@ -58,3 +58,31 @@ h1, h2, h3 {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Range slider whose thumb centre lines up with a plot inset by 0.75rem on each side. */
+@utility range-slider {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  background: linear-gradient(var(--color-muted), var(--color-muted)) center / calc(100% - 1.5rem) 2px no-repeat;
+  cursor: pointer;
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--color-navy);
+    box-shadow: 0 0 0 1px var(--color-navy);
+  }
+  &::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--color-navy);
+    box-shadow: 0 0 0 1px var(--color-navy);
+  }
+}

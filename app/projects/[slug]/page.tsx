@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { NameScreening } from "@/components/name-screening/NameScreening";
 import { ProjectArt } from "@/components/project-art";
 import { ProjectFlow } from "@/components/ProjectFlow";
 import { projects } from "@/lib/data";
@@ -24,19 +25,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const index = projects.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
   const p = projects[index];
-  const hasWideArt = p.slug === "aml-transaction-monitoring-lakehouse";
+  const isAmlProject = p.slug === "aml-transaction-monitoring-lakehouse";
   const next = projects[(index + 1) % projects.length];
 
   return (
     <article className="pt-10 md:pt-14">
       <Link href="/projects" className="text-link">All projects</Link>
-      <div className={hasWideArt ? "" : "grid items-center gap-x-12 gap-y-8 md:grid-cols-2"}>
+      <div className={isAmlProject ? "" : "grid items-center gap-x-12 gap-y-8 md:grid-cols-2"}>
         <div>
           <h1 className="mt-8 max-w-4xl text-4xl leading-tight font-semibold sm:text-5xl">{p.title}</h1>
           <p className="mt-4 text-muted">{p.sector}, {p.period}</p>
           <p className="mt-5 max-w-3xl text-lg sm:text-xl">{p.summary}</p>
         </div>
-        <div className={hasWideArt ? "mt-10" : "md:mt-8"}><ProjectArt slug={p.slug} /></div>
+        <div className={isAmlProject ? "mt-10" : "md:mt-8"}><ProjectArt slug={p.slug} /></div>
       </div>
 
       <div className="mt-14 space-y-12">
@@ -66,6 +67,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <code>{p.sample.code}</code>
               </pre>
             </div>
+          </section>
+        )}
+        {isAmlProject && (
+          <section aria-labelledby="name-screening" className="grid gap-x-8 gap-y-3 md:grid-cols-[11rem_minmax(0,1fr)]">
+            <h2 id="name-screening" className="text-2xl font-semibold">Try name screening</h2>
+            <NameScreening />
           </section>
         )}
         <section className="grid gap-x-8 gap-y-3 md:grid-cols-[11rem_1fr]">
