@@ -62,6 +62,14 @@ export const education = [
   },
 ];
 
+/** Places on the career map, in the order they happened. */
+export const careerStops = [
+  { place: "Tashkent", years: "2020 – 2024", text: "Economics degree, plus trade finance and payments compliance at two banks." },
+  { place: "Giessen", years: "Since 2024", text: "Master’s degree, with research on inflation and financial risk." },
+  { place: "Heidelberg", years: "2026", text: "Dashboards and data pipelines at FZD Global." },
+  { place: "Luxembourg", years: "Since October 2026", text: "Regulatory correspondence and compliance at Clearstream." },
+];
+
 export const experience: Role[] = [
   {
     id: "clearstream",

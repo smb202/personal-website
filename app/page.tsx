@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CareerMap } from "@/components/CareerMap";
 import { EducationList } from "@/components/EducationList";
 import { InflationChart } from "@/components/InflationChart";
 import { ProjectArt } from "@/components/project-art";
@@ -72,7 +73,8 @@ export default function Home() {
           <h2 id="experience" className="text-3xl font-semibold sm:text-4xl">Experience</h2>
           <Link href="/experience" className="text-link">Full experience and skills</Link>
         </div>
-        <ol className="mt-8 border-t border-line">
+        <div className="mt-8"><CareerMap /></div>
+        <ol className="mt-12 border-t border-line">
           {experience.map((e) => (
             <li key={e.id} className="border-b border-line">
               <Link href={`/experience#${e.id}`} className="group grid gap-x-8 py-4 md:grid-cols-[11rem_1fr_1fr] md:items-baseline">
