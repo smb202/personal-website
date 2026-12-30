@@ -47,24 +47,31 @@ export function NameCheck({ limit, useStandardSpelling }: NameCheckProps) {
           ) : (
             <>
               <p className="text-lg font-semibold">
-                {isFlagged ? `Flagged: close to ${matches[0].name}` : "Not flagged"}
+                {isFlagged ? `Flagged: close to ${matches[0].name}` : "Not flagged: no match on the list"}
               </p>
-              <p className="text-muted wrap-anywhere">Compared as “{compared}”, limit {limit}</p>
-              <ul className="mt-4 space-y-3">
-                {matches.map((match) => (
-                  <li key={match.name}>
-                    <div className="flex justify-between gap-4">
-                      <span>{match.name}</span>
-                      <span className="font-medium tabular-nums">{match.score}</span>
-                    </div>
-                    <div aria-hidden className="mt-1 h-2 bg-line">
-                      <div
-                        className={`h-full origin-left transition-transform ${match.score >= limit ? "bg-flag" : "bg-navy"}`}
-                        style={{ transform: `scaleX(${match.score / 100})` }}
-                      />
-                    </div>
-                  </li>
-                ))}
+              <p className="text-muted wrap-anywhere">Read as “{compared}”. A match needs a score of {limit} or more.</p>
+              <p className="mt-4 font-medium">Closest names on the list</p>
+              <ul className="mt-2 space-y-3">
+                {matches.map((match) => {
+                  const isMatch = match.score >= limit;
+                  return (
+                    <li key={match.name} className={isMatch ? "" : "text-muted"}>
+                      <div className="flex justify-between gap-4">
+                        <span>{match.name}</span>
+                        <span className="tabular-nums">
+                          {isMatch ? <strong className="font-semibold">Match, {match.score}</strong> : `No match, ${match.score}`}
+                        </span>
+                      </div>
+                      <div aria-hidden className="relative mt-1 h-2 bg-line">
+                        <div
+                          className={`h-full origin-left transition-transform ${isMatch ? "bg-flag" : "bg-muted/50"}`}
+                          style={{ transform: `scaleX(${match.score / 100})` }}
+                        />
+                        <div className="absolute -inset-y-1 w-0.5 -translate-x-1/2 bg-ink" style={{ left: `${limit}%` }} />
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             </>
           )}

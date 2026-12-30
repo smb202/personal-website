@@ -55,6 +55,7 @@ export function NameScreening() {
             <li>Both names are written in one standard spelling. Cyrillic becomes Latin, and spellings such as Jewgeni and Yevgeny become the same word.</li>
             <li>The demo counts how many letters must be added, removed or replaced to turn one name into the other. This is called the Levenshtein distance.</li>
             <li>The score is the share of letters that did not need changing. It tries first name and surname in either order and keeps the better score.</li>
+            <li>Unrelated names still score above zero, because they happen to share a few letters. Only a score at or above the limit counts as a match.</li>
           </ol>
         </details>
         <details>
