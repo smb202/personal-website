@@ -1,3 +1,5 @@
+import { DemoStats } from "@/components/DemoStats";
+
 export type ScoredName = { name: string; isListed: boolean; score: number; closest: string };
 
 const MIN_SCORE = 50;
@@ -83,18 +85,13 @@ export function StrictnessPlot(props: StrictnessPlotProps) {
         <span>Standardise the spelling first, including Cyrillic</span>
       </label>
 
-      <dl className="mt-5 grid max-w-md grid-cols-[auto_auto_auto] justify-between gap-x-4">
-        {[
+      <DemoStats
+        stats={[
           { label: "Caught", value: `${caught} of ${listed.length}` },
           { label: "Missed", value: missed.length },
           { label: "False alarms", value: falseAlarms.length },
-        ].map((stat) => (
-          <div key={stat.label} className="flex flex-col-reverse">
-            <dt className="text-muted">{stat.label}</dt>
-            <dd className="font-serif text-2xl font-semibold tabular-nums sm:text-3xl">{stat.value}</dd>
-          </div>
-        ))}
-      </dl>
+        ]}
+      />
 
       <div className="mt-5">
         <div className="relative" aria-hidden>

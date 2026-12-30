@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { NameScreening } from "@/components/name-screening/NameScreening";
+import { PaymentRule } from "@/components/payment-rule/PaymentRule";
 import { ProjectArt } from "@/components/project-art";
 import { ProjectFlow } from "@/components/ProjectFlow";
 import { projects } from "@/lib/data";
@@ -67,6 +68,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <code>{p.sample.code}</code>
               </pre>
             </div>
+          </section>
+        )}
+        {isAmlProject && (
+          <section aria-labelledby="payment-rule" className="grid gap-x-8 gap-y-3 md:grid-cols-[11rem_minmax(0,1fr)]">
+            <h2 id="payment-rule" className="text-2xl font-semibold">Try the payment rule</h2>
+            <PaymentRule />
           </section>
         )}
         {isAmlProject && (

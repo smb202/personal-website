@@ -52,7 +52,8 @@ export default function Home() {
           <div className="mt-6"><ProjectArt slug={lead.slug} /></div>
           <div className="mt-3 flex flex-wrap gap-x-7">
             <Link href={`/projects/${lead.slug}`} className="text-link inline-flex min-h-11 items-center font-medium">Read the AML case study</Link>
-            <Link href={`/projects/${lead.slug}#name-screening`} className="text-link inline-flex min-h-11 items-center font-medium">Try the name-screening demo</Link>
+            <Link href={`/projects/${lead.slug}#payment-rule`} className="text-link inline-flex min-h-11 items-center font-medium">Try the payment rule</Link>
+            <Link href={`/projects/${lead.slug}#name-screening`} className="text-link inline-flex min-h-11 items-center font-medium">Try name screening</Link>
           </div>
         </article>
 
